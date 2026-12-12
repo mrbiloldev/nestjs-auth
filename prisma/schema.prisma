@@ -1,0 +1,34 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Roles{
+  student
+  teacher
+  admin
+}
+
+model User{
+  id Int @id @default(autoincrement())
+  fullname String
+  phone String @unique
+  password String
+  role Roles @default(student)
+
+  @@map("users")
+}
+
+model Student{
+  id Int @id @default(autoincrement())
+  fullname String
+  phone String @unique
+  password String
+
+  @@map("students")
+}
